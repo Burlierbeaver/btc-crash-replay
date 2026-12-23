@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc-crash-replay"
+version = "0.1.0"
+description = "Replay a Bitcoin options crash as a moving volatility surface"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Jack LaClair" }]
+dependencies = ["numpy", "pandas", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "requests"]
+live = ["requests"]
+[project.scripts]
+btc-crash-replay = "crashreplay.cli:main"
+
+[tool.setuptools]
+packages = ["crashreplay"]
